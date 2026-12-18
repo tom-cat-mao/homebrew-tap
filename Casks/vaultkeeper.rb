@@ -7,7 +7,11 @@ cask "vaultkeeper" do
   desc "Bitwarden-compatible password manager for the desktop"
   homepage "https://github.com/avbel/vaultkeeper"
 
-  auto_updates true
+  livecheck do
+    url :url
+    strategy :github_latest
+  end
+
   depends_on arch: :arm64
   depends_on macos: :ventura
 
@@ -30,8 +34,7 @@ cask "vaultkeeper" do
     first start ("Apple could not verify…"). Open it once, then choose Open Anyway in
     System Settings → Privacy & Security, or run:
       xattr -dr com.apple.quarantine /Applications/Vaultkeeper.app
-    Later versions install from the menu bar or automatically; `brew upgrade` skips it
-    unless you pass --greedy.
+    Disable Settings → Security → Update automatically to keep upgrades under Homebrew control.
     Log out of each account in the app before `brew uninstall --zap`: refresh tokens stay in the
     login keychain under items prefixed "vaultkeeper".
   EOS
